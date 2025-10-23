@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Beat Saber Brasil Wiki</title>
+    <style>
+        .popup {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: auto;
+    height: auto;
+    z-index: 2000;
+    background-color: transparent; 
+}
+
+.popup-content {
+    background-color: #2a2a2a; 
+    padding: 15px;
+    border-radius: 12px; 
+    text-align: center;
+    max-width: 250px;
+    width: 100%; 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); 
+    position: relative; 
+}
+
+.popup-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 20px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.popup-close:hover {
+    color: #ff0000;
+}
+
+.popup-content h3 {
+    color: #ff0000;
+    font-size: clamp(14px, 2vw, 16px);
+    margin-bottom: 10px;
+}
+
+.popup-content .channel-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 8px auto;
+    display: block;
+}
+
+.popup-content p {
+    font-size: clamp(12px, 1.2vw, 14px);
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.channel-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: #007bff;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: clamp(10px, 1vw, 12px);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.channel-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.youtube-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.popup.active {
+    display: flex; 
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+        @media (max-width: 768px) {
+    .popup {
+        bottom: 15px;
+        left: 15px;
+        right: 15px; 
+    }
+    .popup-content {
+        padding: 10px;
+        max-width: 200px;
+        border-radius: 10px; 
+    }
+    .popup-content h3 {
+        font-size: clamp(12px, 3vw, 14px);
+    }
+    .popup-content .channel-image {
+        width: 50px;
+        height: 50px;
+    }
+    .channel-button {
+        font-size: clamp(9px, 2.5vw, 11px);
+        padding: 6px 12px;
+    }
+    .youtube-icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Arial', sans-serif;
+            color: #ffffff;
+            line-height: 1.6;
+            position: relative;
+        }
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(5px) opacity(0.3);
+            background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+        }
+        .video-background iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        header {
+            background-color: #000000;
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo-img {
+            width: 150px;
+            height: 40px;
+            object-fit: contain;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: flex-end;
+            align-items: center;
+            white-space: nowrap;
+            flex: 0 0 auto;
+        }
+        nav ul li {
+            margin: 0 6px;
+        }
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: clamp(12px, 1.2vw, 14px);
+            padding: 6px 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background-color: #007bff;
+        }
+        .hamburger {
+            display: none;
+            font-size: 20px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 60px auto 20px;
+            padding: 15px;
+            width: 100%;
+        }
+        .page {
+            display: none;
+            background-color: rgba(42, 42, 42, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            min-height: 100vh;
+        }
+        .page.active {
+            display: block;
+        }
+        h1, h2, h3 {
+            color: #ff0000;
+        }
+        h1 { font-size: clamp(24px, 3vw, 32px); }
+        h2 { font-size: clamp(20px, 2.5vw, 28px); margin-bottom: 12px; }
+        h3 { font-size: clamp(18px, 2vw, 22px); margin-bottom: 10px; }
+        p { margin-bottom: 12px; font-size: clamp(14px, 1.5vw, 16px); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            background-color: #333;
+        }
+        th, td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: left;
+            font-size: clamp(12px, 1.2vw, 14px);
+        }
+        th {
+            background-color: #007bff;
+            color: #ffffff;
+        }
+        .image-placeholder {
+            background-color: #444;
+            padding: 15px;
+            text-align: center;
+            color: #aaa;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: clamp(12px, 1.2vw, 14px);
+        }
+        .video-carousel {
+            overflow: hidden;
+            width: 100%;
+            margin: 15px 0;
+            position: relative;
+        }
+        .video-carousel-track {
+            display: flex;
+            width: calc(100% * 2);
+            animation: scroll 80s linear infinite;
+        }
+        .video-item {
+            flex: 0 0 calc(100% / 6);
+            padding: 10px;
+            background-color: #444;
+            border-radius: 5px;
+            margin-right: 15px;
+            text-align: center;
+            min-width: clamp(150px, 15vw, 180px);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .video-item iframe {
+            border-radius: 8px !important;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            min-height: 120px;
+            object-fit: cover;
+        }
+        .video-item .channel-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 8px;
+            flex-shrink: 0;
+            min-height: 50px;
+        }
+        .video-item .channel-image {
+            width: clamp(50px, 5vw, 80px);
+            height: clamp(50px, 5vw, 80px);
+            border-radius: 50%;
+            margin-right: 8px;
+            object-fit: cover;
+        }
+        .video-item .access-button {
+            padding: 5px 10px;
+            background-color: #007bff;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: clamp(10px, 1vw, 12px);
+            font-style: italic;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .video-item .access-button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        .video-item p {
+            margin: 6px 0;
+            line-height: 1.4;
+            flex-shrink: 0;
+            font-size: clamp(10px, 1vw, 12px) !important;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .video-carousel:hover .video-carousel-track {
+            animation-play-state: paused;
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #444;
+            margin: 15px 0;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #ffffff;
+            margin-top: 15px;
+            font-size: clamp(12px, 1.2vw, 14px);
+            width: 100%;
+        }
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 90%;
+                padding: 10px;
+                margin-top: 45px;
+            }
+            nav {
+                max-width: 90%;
+                padding: 4px;
+            }
+            .logo-img {
+                width: 120px;
+                height: 32px;
+            }
+            nav ul {
+                justify-content: flex-end;
+            }
+            nav ul li {
+                margin: 0 5px;
+            }
+            nav ul li a {
+                font-size: clamp(11px, 1.1vw, 13px);
+                padding: 5px 9px;
+            }
+            .video-item {
+                flex: 0 0 calc(100% / 5);
+                min-width: clamp(140px, 16vw, 170px);
+            }
+        }
+        @media (max-width: 768px) {
+            body {
+                font-size: 90%;
+            }
+            .container {
+                max-width: 95%;
+                margin: 40px auto 15px;
+                padding: 8px;
+            }
+            nav {
+                max-width: 95%;
+                padding: 3px;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .logo-img {
+                width: 100px;
+                height: 28px;
+            }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: #000000;
+                padding: 8px 0;
+                position: absolute;
+                top: 100%;
+                left: 0;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            nav ul li {
+                margin: 6px 0;
+                width: 100%;
+                text-align: center;
+            }
+            nav ul li a {
+                display: block;
+                padding: 8px;
+                font-size: clamp(16px, 4.5vw, 18px);
+            }
+            .hamburger {
+                display: block;
+                position: static;
+            }
+            .video-carousel-track {
+                flex-direction: column;
+                animation: none;
+            }
+            .video-item {
+                flex: 1 0 100%;
+                margin-right: 0;
+                margin-bottom: 15px;
+                min-width: 100%;
+                aspect-ratio: 1 / 1 !important;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .video-item iframe {
+                aspect-ratio: 1 / 1 !important;
+                height: auto !important;
+                min-height: 250px !important;
+                max-height: 300px !important;
+            }
+            .video-item p {
+                font-size: clamp(11px, 3vw, 13px) !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                max-width: 98%;
+                margin: 35px auto 10px;
+                padding: 5px;
+            }
+            nav {
+                max-width: 98%;
+                padding: 2px;
+            }
+            .logo-img {
+                width: 80px;
+                height: 24px;
+            }
+            nav ul li a {
+                font-size: clamp(8px, 0.9vw, 10px);
+                padding: 3px 6px;
+            }
+            .video-item {
+                padding: 8px;
+                max-width: 100%;
+            }
+            .video-item iframe {
+                min-height: 220px !important;
+                max-height: 260px !important;
+            }
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .grips-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        .grips-container img {
+            width: 49%;
+            border-radius: 4px;
+        }
+        @media (max-width: 768px) {
+            .grips-container {
+                flex-direction: row;
+            }
+            .grips-container img {
+                width: 50%;
+            }
+        }
+        .video-item:hover iframe {
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.5);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <div class="video-background">
+        <div id="background-video-player"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://rossilambientes.com.br/test/BEAT%20SABER.png" alt="Beat Saber Brasil Logo" class="logo-img">
+            </div>
+            <button class="hamburger">☰</button>
+            <ul id="nav-menu">
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#historia" class="nav-link">História</a></li>
+                <li><a href="#mecanicas" class="nav-link">Mecânicas</a></li>
+                <li><a href="#grips" class="nav-link">Grips</a></li>
+                <li><a href="#comunidades" class="nav-link">Comunidades</a></li>
+                <li><a href="#mods" class="nav-link">Mods</a></li>
+                <li><a href="#torneios" class="nav-link">Torneios</a></li>
+                <li><a href="#girias" class="nav-link">Gírias</a></li>
+                <li><a href="#dicas" class="nav-link">Dicas</a></li>
+                <li><a href="#plataformas" class="nav-link">Plataformas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div id="home" class="page active">
+            <h1>Beat Saber Brasil Wiki</h1>
+            <p>Bem-vindo à Wiki do Beat Saber Brasil! Esta é uma enciclopédia comunitária dedicada ao jogo Beat Saber, com foco na comunidade brasileira. Aqui você encontrará informações detalhadas sobre a história, mecânicas de jogo, mods, comunidades, torneios, gírias e vídeos de gameplay. Beat Saber é um jogo de ritmo em realidade virtual (VR) que combina música, movimento e elementos de ficção científica, sendo um dos títulos mais populares no mundo VR. Até 2025, o jogo vendeu mais de 4 milhões de cópias e gerou US$ 250 milhões em receita.</p>
+            <p>O jogo é conhecido por sua jogabilidade intuitiva, onde os jogadores usam sabres de luz vermelhos e azuis para cortar blocos ao ritmo de músicas energéticas. No Brasil, a comunidade cresceu com o aumento da acessibilidade de headsets VR, como o Meta Quest, e eventos locais organizados via Discord e WhatsApp. Esta wiki é um espaço para jogadores iniciantes e veteranos compartilharem conhecimento e se conectarem.</p>
+            <img src="https://rossilambientes.com.br/test/57572919_785084303770304_7604642246419491339_n.jpg" alt="Captura de tela clássica do gameplay de Beat Saber" style="width: 100%; border-radius: 5px; margin: 10px 0;">
+            <h3>Por que Beat Saber é tão popular?</h3>
+            <p>Beat Saber combina ritmo, fitness e imersão VR, criando uma experiência única. A comunidade brasileira valoriza o jogo por sua capacidade de unir diversão e exercício físico, com muitos jogadores relatando queimar até 500 calorias por hora em sessões intensas. Além disso, a liberdade de adicionar músicas customizadas através de mods mantém o jogo fresco, com milhares de mapas criados por fãs para gêneros como funk, sertanejo e pagode, populares no Brasil.</p>
+            <p>A comunidade também organiza eventos presenciais em cidades como São Paulo e Rio de Janeiro, onde jogadores competem em multiplayer ou mostram suas criações de mapas. A wiki serve como um hub para centralizar essas informações, desde tutoriais de modding até guias para iniciantes. A paixão brasileira pelo jogo se reflete em mapas customizados de artistas como Anitta, Jorge & Mateus e MC Fioti, que atraem jogadores de todas as idades.</p>
+            <h3>Como Contribuir</h3>
+            <p>Quer ajudar? Junte-se ao nosso Discord ou WhatsApp para discutir edições na wiki. Você pode adicionar guias, compartilhar mapas ou relatar eventos locais. A comunidade brasileira é acolhedora e incentiva todos a participarem! Além disso, você pode:</p>
+            <ul>
+                <li>Enviar mapas customizados para o BeatSaver.</li>
+                <li>Organizar torneios locais via Discord.</li>
+                <li>Compartilhar tutoriais em vídeo no YouTube ou TikTok.</li>
+                <li>Contribuir com traduções de guias para o português.</li>
+            </ul>
+            <p>Os brasileiros são conhecidos por sua criatividade, e muitos mappers locais criam mapas que refletem a cultura do país, como coreografias de funk carioca ou ritmos de carnaval. Participe e deixe sua marca na comunidade!</p>
+            <h3>Impacto Cultural no Brasil</h3>
+            <p>Beat Saber transcendeu o status de jogo para se tornar uma ferramenta de socialização e fitness no Brasil. Clubes de VR em cidades como Brasília e Belo Horizonte promovem sessões de Beat Saber em eventos comunitários, enquanto academias começam a incorporar o jogo em treinos de alta intensidade. A comunidade também usa o jogo para arrecadar fundos em eventos beneficentes, como maratonas de gameplay transmitidas ao vivo.</p>
+        </div>
+
+        <div id="historia" class="page">
+            <h2>História</h2>
+            <p>A história de Beat Saber começou em 2016, quando Ján Ilavský e Vladimír Hrinčár, amigos de infância da República Tcheca, fundaram a Hyperbolic Magnetism. Inspirados por jogos de ritmo como Guitar Hero e pela crescente popularidade da realidade virtual, eles desenvolveram um protótipo que combinava sabres de luz (inspirados em Star Wars) com música eletrônica. O conceito era simples, mas inovador: cortar blocos ao ritmo da música em um ambiente VR imersivo.</p>
+            <p>O jogo foi lançado em acesso antecipado em 1º de maio de 2018 para PC (Steam VR e Oculus Rift), ganhando atenção imediata por sua jogabilidade viciante. Em novembro do mesmo ano, chegou ao PlayStation VR. Em 2019, a Meta (então Facebook) adquiriu a Beat Games, expandindo o suporte para o Oculus Quest. Até 2020, Beat Saber já havia vendido mais de 1 milhão de cópias, um marco para jogos VR.</p>
+            <img src="https://rossilambientes.com.br/test/39001727_511634121582114_3550352269992881687_n.jpg" alt="Logotipo oficial de Beat Saber" style="width: 100%; border-radius: 5px; margin: 10px 0;">
+            <h3>Linha do Tempo Principal</h3>
+            <ul>
+                <li><strong>2016</strong>: Fundação da Hyperbolic Magnetism, que se tornaria Beat Games.</li>
+                <li><strong>2018</strong>: Lançamento em acesso antecipado para PC (maio); versão para PS4 (novembro).</li>
+                <li><strong>2019</strong>: Aquisição pela Meta; expansão para Oculus Quest; vendas ultrapassam 1 milhão de cópias.</li>
+                <li><strong>2020-2021</strong>: Introdução do modo multiplayer; pacotes DLC com artistas como Lady Gaga, Billie Eilish, Skrillex e Imagine Dragons; integração com esports.</li>
+                <li><strong>2022</strong>: Adição de mecânicas como arcos (curvas para swings contínuos) e correntes (notas conectadas).</li>
+                <li><strong>2023-2025</strong>: Foco em atualizar tutoriais com voz e novos DLCs; Beat Saber World Cup consolida-se como evento anual.</li>
+            </ul>
+            <h3>Impacto no Brasil</h3>
+            <p>No Brasil, Beat Saber ganhou popularidade com o lançamento do Oculus Quest, que não requer PC, tornando o VR mais acessível. A partir de 2019, comunidades locais começaram a surgir, impulsionadas por influenciadores no YouTube e Twitch que compartilhavam gameplays e tutoriais. Durante a pandemia de 2020-2021, eventos online no Discord e WhatsApp fortaleceram a comunidade, com jogadores organizando torneios e compartilhando mapas customizados de músicas brasileiras, como "Ai Se Eu Te Pego" de Michel Teló e remixes de funk carioca.</p>
+            <p>Hoje, o Brasil tem uma cena ativa, com eventos presenciais em grandes cidades e uma forte presença em torneios internacionais, como o Beat Saber World Cup. A comunidade também contribui com mapas customizados, muitos disponíveis no BeatSaver, destacando a criatividade brasileira. Jogadores brasileiros criaram mapas para artistas como Ivete Sangalo, Wesley Safadão e até remixes de samba, que se tornaram populares globalmente.</p>
+            <h3>Evolução do Jogo</h3>
+            <p>Beat Saber evoluiu de um jogo simples para uma plataforma expansível. Atualizações recentes incluíram suporte a novos headsets, como o Meta Quest 3, e melhorias na física de corte. A comunidade de modding desempenhou um papel crucial, permitindo que jogadores criassem experiências únicas, desde sabres personalizados até ambientes 3D complexos. No Brasil, mappers locais usam ferramentas como ChroMapper para criar mapas que refletem a energia do carnaval ou a batida do funk.</p>
+            <p>A Meta continua a investir no jogo, com planos para integrar mais recursos sociais, como avatares personalizados e salas de multiplayer temáticas. A comunidade brasileira espera que futuros DLCs incluam artistas latinos, como Anitta ou J Balvin, para refletir a popularidade do jogo na região.</p>
+            <h3>Curiosidades Históricas</h3>
+            <ul>
+                <li>O nome "Beat Saber" foi escolhido por sua simplicidade e conexão com a ideia de "cortar batidas".</li>
+                <li>O protótipo original usava apenas música eletrônica, mas a comunidade expandiu para todos os gêneros.</li>
+                <li>A aquisição pela Meta em 2019 gerou debates sobre o futuro do modding, mas a Beat Games manteve o suporte a mods no PC.</li>
+                <li>No Brasil, o primeiro torneio presencial ocorreu em São Paulo em 2020, com 20 jogadores competindo em um shopping.</li>
+            </ul>
+        </div>
+
+        <div id="mecanicas" class="page">
+            <h2>Mecânicas de Jogo</h2>
+            <p>Beat Saber é um jogo de ritmo onde os jogadores usam dois sabres de luz (vermelho e azul) para cortar blocos que representam batidas musicais. Cada bloco tem uma seta indicando a direção do corte, e o jogador deve usar o sabre da cor correspondente. O objetivo é maximizar a pontuação através de cortes precisos, combos e swings completos. A pontuação por nota é dividida em:</p>
+            <ul>
+                <li><strong>100 pontos</strong>: Precisão e ângulo do corte (cortar no centro do bloco maximiza pontos).</li>
+                <li><strong>15 pontos</strong>: Amplitude do swing antes e depois do corte.</li>
+            </ul>
+            <img src="https://rossilambientes.com.br/test/R.jpg" alt="Exemplo de blocos no gameplay de Beat Saber" style="width: 100%; border-radius: 5px; margin: 10px 0;">
+            <h3>Elementos do Jogo</h3>
+            <ul>
+                <li><strong>Blocos</strong>: Vermelhos ou azuis, com setas indicando a direção do corte (cima, baixo, esquerda, direita, diagonais).</li>
+                <li><strong>Obstáculos</strong>: Paredes que o jogador deve desviar e bombas que explodem se tocadas.</li>
+                <li><strong>Dificuldades</strong>: Easy, Normal, Hard, Expert, Expert+. Cada nível aumenta a velocidade e complexidade dos padrões.</li>
+                <li><strong>Modificadores</strong>:
+                    <ul>
+                        <li>Faster Song: Aumenta a velocidade da música em 10-20%.</li>
+                        <li>No Fail: Permite continuar mesmo após erros, ideal para iniciantes.</li>
+                        <li>Ghost Notes: Notas desaparecem antes de chegar, testando memória.</li>
+                        <li>Insta Fail: Termina o jogo no primeiro erro, para desafios extremos.</li>
+                        <li>No Obstacles: Remove paredes e bombas para foco nas notas.</li>
+                    </ul>
+                </li>
+                <li><strong>Modos</strong>:
+                    <ul>
+                        <li>Solo: Jogue mapas individuais, ideal para prática.</li>
+                        <li>Campanha: 51 missões com desafios como atingir pontuações ou evitar bombas.</li>
+                        <li>Party: Modo casual para grupos, com troca rápida de jogadores.</li>
+                        <li>Multiplayer: Compita online com até 5 jogadores em tempo real.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3>Mecânicas Avançadas</h3>
+            <p>Atualizações recentes introduziram arcos e correntes, que adicionam complexidade ao gameplay:</p>
+            <ul>
+                <li><strong>Arcos</strong>: Linhas curvas que exigem movimentos contínuos do sabre, aumentando a fluidez. Populares em mapas como "Crab Rave".</li>
+                <li><strong>Correntes</strong>: Sequências de notas conectadas, exigindo precisão em padrões rápidos. Comuns em mapas Expert+.</li>
+            </ul>
+            <p>Essas mecânicas são especialmente populares em mapas customizados, onde mappers criam padrões desafiadores que testam reflexos e coordenação. No Brasil, jogadores frequentemente discutem mapas com arcos em fóruns como o Discord Beat Saber Brasil, compartilhando dicas para dominar essas técnicas.</p>
+            <h3>Scoring e Estratégia</h3>
+            <p>Para maximizar a pontuação, os jogadores devem focar em:</p>
+            <ul>
+                <li><strong>Hilting</strong>: Cortar o centro do bloco para máxima precisão.</li>
+                <li><strong>Swing Completo</strong>: Movimentos amplos antes e depois do corte, com ângulos de até 90°.</li>
+                <li><strong>Combos</strong>: Manter sequências sem erros para multiplicadores de pontuação (1x, 2x, 4x, 8x).</li>
+                <li><strong>Timing</strong>: Cortar no ritmo exato da música para evitar penalidades de "early" ou "late".</li>
+            </ul>
+            <p>Jogadores brasileiros muitas vezes compartilham vídeos no WhatsApp mostrando Full Combos (FC) em mapas difíceis, como "Ghost" de Camellia ou "Overkill" de RIOT, para inspirar outros. A comunidade também recomenda mapas de baixa dificuldade, como "LUDICROUS+" de Jaroslav Beck, para treinar precisão.</p>
+            <h3>Padrões Comuns</h3>
+            <p>Os mapas variam em estilo, e a comunidade brasileira identificou padrões populares:</p>
+            <ul>
+                <li><strong>Streams</strong>: Sequências rápidas de notas up/down, como em "Cycle Hit".</li>
+                <li><strong>Vibro</strong>: Padrões de alta velocidade que exigem movimentos vibratórios, comuns em mapas de 300 BPM.</li>
+                <li><strong>Tech</strong>: Padrões complexos com cruzamentos e diagonais, como em "The Big Black".</li>
+                <li><strong>Flow</strong>: Movimentos suaves que seguem o ritmo, como em "Crystallized" de Camellia.</li>
+            </ul>
+        </div>
+
+        <div id="grips" class="page">
+            <h2>Técnicas de Grip (Pegada)</h2>
+            <p>A forma como você segura os controles VR (grips) impacta diretamente a performance, especialmente em mapas de alta dificuldade. A comunidade brasileira experimenta várias técnicas para otimizar velocidade, precisão e conforto. Aqui estão as principais pegadas usadas:</p>
+            <img src="https://rossilambientes.com.br/test/0ezwd7f107031.webp" alt="Ilustração de grips para Rift S e Quest em Beat Saber" style="width: 100%; border-radius: 5px; margin: 10px 0;">
+            <table>
+                <tr>
+                    <th>Grip</th>
+                    <th>Descrição</th>
+                    <th>Vantagens</th>
+                    <th>Desvantagens</th>
+                </tr>
+                <tr>
+                    <td>Default</td>
+                    <td>Segurar o controle como uma espada, com a mão relaxada.</td>
+                    <td>Confortável para iniciantes; fácil de aprender.</td>
+                    <td>Limita movimentos rápidos em mapas complexos.</td>
+                </tr>
+                <tr>
+                    <td>Claw</td>
+                    <td>Dedos em formato de garra, polegar no topo do controle.</td>
+                    <td>Maior velocidade e precisão em streams rápidos.</td>
+                    <td>Pode causar fadiga no pulso após longas sessões.</td>
+                </tr>
+                <tr>
+                    <td>M-Grip</td>
+                    <td>Variação do Claw com ângulo ajustado para controle.</td>
+                    <td>Ideal para accuracy e swings amplos.</td>
+                    <td>Requer prática para dominar.</td>
+                </tr>
+                <tr>
+                    <td>Reverse Claw</td>
+                    <td>Inverso do Claw, com controle girado para padrões complexos.</td>
+                    <td>Excelente para mapas vibro ou técnicos.</td>
+                    <td>Menos confortável para iniciantes.</td>
+                </tr>
+                <tr>
+                    <td>F-Grip</td>
+                    <td>Variante do Claw otimizada para Oculus Touch 3.</td>
+                    <td>Alta velocidade em mapas rápidos.</td>
+                    <td>Difícil de manter precisão em mapas lentos.</td>
+                </tr>
+            </table>
+            <div class="grips-container">
+                <img src="https://rossilambientes.com.br/test/8ziz1r9b6i321.webp" alt="Grip para Oculus Touch 1" style="width: 49%; border-radius: 4px;">
+                <img src="https://rossilambientes.com.br/test/okki5omd6i321.webp" alt="Grip para Oculus Touch 2" style="width: 49%; border-radius: 4px;">
+            </div>
+            <h3>Como Escolher o Melhor Grip</h3>
+            <p>A escolha do grip depende do estilo de jogo e do headset VR. Por exemplo, jogadores de Meta Quest no Brasil preferem o Claw para mapas rápidos, enquanto o M-Grip é popular em mapas de accuracy, como os de música eletrônica. A comunidade recomenda experimentar grips em mapas de baixa dificuldade, como "Angel Voices", antes de tentar Expert+. Ajustar a posição do controle no software do headset também pode melhorar o tracking.</p>
+            <p><strong>Dicas de Treinamento:</strong></p>
+            <ul>
+                <li>Pratique com mapas lentos, como "Angel Voices", para ajustar o grip.</li>
+                <li>Use o Practice Mode para testar diferentes ângulos de corte.</li>
+                <li>Evite forçar o pulso; alterne grips para evitar lesões.</li>
+                <li>Assista tutoriais no YouTube de jogadores brasileiros para visualizar técnicas.</li>
+                <li>Participe de discussões no Discord e do WhatsApp para aprender com jogadores experientes.</li>
+            </ul>
+            <h3>Comunidade Brasileira e Grips</h3>
+            <p>No Discord Beat Saber Brasil, jogadores frequentemente discutem grips personalizados. Alguns compartilham configurações de tracking no Meta Quest para melhorar a resposta dos controles. A comunidade também alerta sobre o risco de lesões por esforço repetitivo (RSI), recomendando pausas regulares e exercícios de alongamento antes e depois de jogar.</p>
+            <p>Um tópico popular é a adaptação de grips para mapas brasileiros, que exigem movimentos rápidos e rítmicos. Jogadores experientes, como "SaberBR", compartilham vídeos no WhatsApp mostrando como usar o Reverse Claw para mapas vibro, inspirando iniciantes.</p>
+            <h3>Equipamentos Personalizados</h3>
+            <p>Alguns jogadores brasileiros criam acessórios para melhorar o grip, como fitas adesivas ou suportes 3D para controles do Meta Quest. No Discord, há guias para impressão 3D de suportes que ajustam o ângulo do controle, otimizando o M-Grip. Esses projetos são compartilhados gratuitamente na comunidade.</p>
+        </div>
+
+        <div id="comunidades" class="page">
+            <h2>Comunidades</h2>
+            <p>A comunidade de Beat Saber é uma das mais vibrantes no mundo dos jogos VR, com milhares de jogadores compartilhando mapas, dicas e eventos. No Brasil, a comunidade é ativa no Discord, WhatsApp e Reddit, enquanto globalmente há servidores para todos os níveis de jogadores.</p>
+            <h3>Comunidade Brasileira</h3>
+            <ul>
+                <li><strong>Discord Beat Saber Brasil</strong>: Principal hub para discussões, torneios e multiplayer. Ideal para encontrar parceiros de jogo e compartilhar mapas customizados. <a href="https://discord.gg/HE5WERy6Ku">https://discord.gg/HE5WERy6Ku</a></li>
+                <li><strong>Grupo WhatsApp Beat Saber Brasil</strong>: Grupo para conversas rápidas, memes e organização de eventos. <a href="https://chat.whatsapp.com/H4W0lZPXlsQ1oZDlDYAo0Z">https://chat.whatsapp.com/H4W0lZPXlsQ1oZDlDYAo0Z</a></li>
+                <li><strong>Reddit (r/beatsaber)</strong>: Comunidade global com participação brasileira, onde jogadores compartilham dicas e mapas. <a href="https://reddit.com/r/beatsaber">https://reddit.com/r/beatsaber</a></li>
+            </ul>
+            <p>No Brasil, a comunidade organiza eventos como "Noites de Beat Saber", onde jogadores se reúnem virtualmente para competir em mapas temáticos, como playlists de racked ou challenge. Eventos presenciais também ocorrem em cidades como São Paulo, Recife e Porto Alegre, com encontros em espaços de VR ou lan houses adaptadas. Esses eventos muitas vezes incluem competições de Full Combo e desafios de accuracy.</p>
+            <img src="https://rossilambientes.com.br/test/a81466989c079c420f50b2e1697bde21.jpg" alt="Exemplo de comunidades Discord de Beat Saber" style="width: 100%; border-radius: 5px; margin: 10px 0;">
+            <h3>Comunidades Mundiais</h3>
+            <p>Aqui está uma lista detalhada de comunidades globais e regionais:</p>
+            <h4>Globais</h4>
+            <ul>
+                <li><strong>BSMG (Beat Saber Modding Group)</strong>: Centro de modding, com guias e suporte. <a href="https://discord.gg/beatsabermods">https://discord.gg/beatsabermods</a></li>
+                <li><strong>Cube Community</strong>: Focado em torneios e eventos globais. <a href="https://discord.gg/cubecommunity">https://discord.gg/cubecommunity</a></li>
+                <li><strong>Beat Saber Challenge Community</strong>: Mais de 4.000 membros para desafios e voice chats. <a href="https://discord.com/invite/yFfbQKb">https://discord.com/invite/yFfbQKb</a></li>
+                <li><strong>Beat Saber Legacy</strong>: Para jogadores de versões antigas. <a href="https://discord.com/invite/MrwMx5e">https://discord.com/invite/MrwMx5e</a></li>
+                <li><strong>BeatLeader</strong>: Alternativa ao ScoreSaber com rankings detalhados. <a href="https://discord.com/servers/beatleader-921820046345523311">https://discord.com/servers/beatleader-921820046345523311</a></li>
+                <li><strong>Unofficial Beat Saber Discord</strong>: Comunidade casual para todos. <a href="https://disboard.org/en/servers/tag/beat-saber">Veja em Disboard</a></li>
+            </ul>
+            <h4>Regionais (por Continente)</h4>
+            <ul>
+                <li><strong>África</strong>: Nenhum servidor listado, mas jogadores participam de grupos globais.</li>
+                <li><strong>Américas</strong>:
+                    <ul>
+                        <li><strong>Canadá</strong>: Comunidade oficial com eventos multiplayer.</li>
+                        <li><strong>Argentina</strong>: Pequeno servidor para jogadores sul-americanos.</li>
+                        <li><strong>Estados Unidos</strong>: Vários servidores regionais, como o Beat Saber US West.</li>
+                    </ul>
+                </li>
+                <li><strong>Ásia</strong>:
+                    <ul>
+                        <li><strong>Ásia Geral</strong>: Focado em jogadores asiáticos, com suporte a K-pop e J-pop.</li>
+                        <li><strong>Japão</strong>: Comunidade ativa com mapas customizados de anime.</li>
+                        <li><strong>Coreia do Sul</strong>: Foco em mapas de K-pop e torneios locais.</li>
+                    </ul>
+                </li>
+                <li><strong>Europa</strong>:
+                    <ul>
+                        <li><strong>Holanda</strong>: Grupo com noites de filmes e multiplayer.</li>
+                        <li><strong>Reino Unido</strong>: Comunidade casual com eventos temáticos.</li>
+                        <li><strong>Noruega</strong>: Pequena comunidade local.</li>
+                        <li><strong>Irlanda</strong>: Aberta a jogadores internacionais.</li>
+                        <li><strong>Alemanha</strong>: Grande servidor com competições regulares.</li>
+                        <li><strong>França</strong>: Foco em mapas de música eletrônica francesa.</li>
+                        <li><strong>Espanha</strong>: Comunidade ativa com eventos de multiplayer.</li>
+                    </ul>
+                </li>
+                <li><strong>Oriente Médio</strong>:
+                    <ul>
+                        <li><strong>Israel</strong>: Servidor para unir jogadores locais.</li>
+                    </ul>
+                </li>
+                <li><strong>Oceania</strong>:
+                    <ul>
+                        <li><strong>Austrália</strong>: Comunidade ativa com torneios regionais.</li>
+                        <li><strong>Nova Zelândia</strong>: Pequeno servidor para jogadores locais.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>Essas comunidades oferecem suporte em vários idiomas e organizam eventos globais. No Brasil, jogadores participam de servidores internacionais para competir em torneios como o BeatKhana, compartilhando experiências no WhatsApp. A comunidade brasileira também organiza "mapathons", onde mappers criam mapas temáticos, como playlists de carnaval.</p>
+            <h3>Atividade no X (Twitter)</h3>
+            <p>No X, a comunidade brasileira compartilha atualizações sobre DLCs, como os pacotes de Lady Gaga, e vídeos de Full Combos. Contas como PSX Brasil postam notícias sobre Beat Saber, enquanto jogadores individuais compartilham memes e desafios, como mapas de 300 BPM. Hashtags como #BeatSaberBR e #VRSaber são usadas para conectar jogadores.</p>
+            <h3>Eventos e Atividades</h3>
+            <p>Além de torneios, as comunidades organizam:</p>
+            <ul>
+                <li><strong>Map Jams</strong>: Competições de criação de mapas com temas específicos, como "música brasileira".</li>
+                <li><strong>VR Nights</strong>: Sessões de multiplayer com voice chat no Discord.</li>
+                <li><strong>Workshops</strong>: Tutoriais ao vivo sobre modding e mapping.</li>
+                <li><strong>Stream Parties</strong>: Transmissões no Twitch onde jogadores mostram suas habilidades.</li>
+            </ul>
+            <p>No Brasil, eventos como o "Saber Carioca" reúnem jogadores para competições presenciais em espaços de VR, com premiações simbólicas como sabres customizados.</p>
+        </div>
+
+        <div id="mods" class="page">
+            <h2>Mods e Conteúdo Customizado</h2>
+            <p>Mods são a espinha dorsal da longevidade de Beat Saber, permitindo músicas, sabres e ambientes personalizados. A comunidade brasileira é ativa no uso e criação de mods, com muitos mapas inspirados em músicas nacionais.</p>
+            <h3>Como Instalar Mods</h3>
+            <ul>
+                <li><strong>PC</strong>: Use o Mod Assistant para instalar mods automaticamente. Baixe mapas do BeatSaver e coloque na pasta CustomLevels.</li>
+                <li><strong>Meta Quest</strong>: Use o site ModsBeforeFriday diretamente em seu navegador. Requer configuração via PC. Caso tenha dificuldades, solicite suporte no grupo do WhatsApp ou Discord.</li>
+            </ul>
+            <p><strong>Aviso</strong>: Jogos piratas podem violar termos de serviço ou invalidar garantias. Evite usá-los em aplicações oficiais para prevenir bans.</p>
+            <img src="https://rossilambientes.com.br/test/00-featured-cyber-blade-beat-saber-mod-preview.jpg" alt="Exemplo de sabres customizados em Beat Saber" style="width: 100%; border-radius: 5px; margin: 10px 0;">
+            <h3>Mods Populares</h3>
+            <ul>
+                <li><strong>Custom Sabers</strong>: Permite usar sabres personalizados, como katanas, espadas de anime ou sabres de Star Wars.</li>
+                <li><strong>Noodle Extensions</strong>: Adiciona padrões de notas complexos, como espirais, paredes dinâmicas e efeitos 3D.</li>
+                <li><strong>Chroma</strong>: Melhora a iluminação com efeitos sincronizados à música, criando shows de luzes imersivos.</li>
+                <li><strong>ScoreSaber</strong>: Adiciona leaderboards globais com Performance Points (PP) para mapas ranqueados.</li>
+                <li><strong>BeatLeader</strong>: Alternativa ao ScoreSaber com rankings detalhados e estatísticas avançadas.</li>
+                <li><strong>CameraPlus</strong>: Permite personalizar a câmera para gravações de gameplay.</li>
+                <li><strong>SaberTailor</strong>: Ajusta o tamanho e posição dos sabres para maior conforto.</li>
+            </ul>
+            <h3>Playlists e Mapas Customizados</h3>
+            <p>Playlists são coleções de mapas curadas por temas ou dificuldades. BeastSaber e BeatSaver são os principais sites para mapas. Exemplos populares:</p>
+            <ul>
+                <li>"Cornfield Chase" (Hans Zimmer): Mapa cinematográfico com flow suave, ideal para iniciantes.</li>
+                <li>"X Gon' Give It To Ya" (DMX): Mapa de alta energia, popular no Brasil.</li>
+                <li>"Ai Se Eu Te Pego" (Michel Teló): Mapa brasileiro com vibrações dançantes.</li>
+                <li>"Funk Rave" (Anitta): Mapa customizado criado pela comunidade brasileira.</li>
+                <li>"Bum Bum Tam Tam" (MC Fioti): Mapa de funk com padrões rítmicos intensos.</li>
+                <li>"Mas Que Nada" (Sergio Mendes): Mapa com vibe de samba, criado por mappers brasileiros.</li>
+            </ul>
+            <p>Os mappers brasileiros criam mapas para gêneros locais, como funk, sertanejo e pagode, disponíveis no BeatSaver. A comunidade no Discord frequentemente organiza votações de mapping, onde jogadores votam nos melhores mapas.</p>
+            <h3>Como Criar Mapas</h3>
+            <p>Para criar mapas, use ferramentas como ChroMapper ou MediBang. O BSMG Wiki oferece tutoriais detalhados. Passos básicos:</p>
+            <ol>
+                <li>Escolha uma música (MP3 ou OGG).</li>
+                <li>Defina o BPM (batidas por minuto) no editor.</li>
+                <li>Coloque notas e obstáculos sincronizados com a música.</li>
+                <li>Adicione efeitos de iluminação com Chroma (opcional).</li>
+                <li>Teste no jogo e publique no BeatSaver.</li>
+            </ol>
+            <p>No Brasil, mappers como "BRMapper" ganharam destaque por mapas de funk, com padrões que imitam coreografias de dança. A comunidade recomenda começar com músicas simples, como MPB, antes de tentar gêneros complexos como eletrônica.</p>
+            <h3>Impacto dos Mods no Brasil</h3>
+            <p>Mods transformaram Beat Saber em uma plataforma cultural no Brasil no Metaverso. Jogadores criam mapas para eventos, com playlists temáticas de bandas Brasileiras. A comunidade também usa mods para criar ambientes inspirados em paisagens, disponíveis no BeatSaver.</p>
+        </div>
+
+        <div id="torneios" class="page">
+            <h2>Torneios e Eventos</h2>
+            <p>Beat Saber tem uma cena esports crescente, com torneios que atraem jogadores de todo o mundo. No Brasil, eventos locais e participações internacionais são organizados via Discord e WhatsApp.</p>
+            <h3>Beat Saber World Cup (BSWC)</h3>
+            <p>O BSWC é o maior torneio global, organizado pela Cube Community. Em 2025, o evento está em andamento, com partidas como Israel vs. Dinamarca. Jogadores brasileiros participam representando o país, competindo em mapas oficiais e customizados. O torneio é transmitido ao vivo com árbitros e financiado por doações.</p>
+            <img src="https://rossilambientes.com.br/test/1741990864961-Artboard_1111.png" alt="Banner do Beat Saber World Cup 2025" style="width: 100%; border-radius: 5px; margin: 10px 0;">
+            <h3>Eventos Brasileiros</h3>
+            <p>A comunidade brasileira organiza eventos como:</p>
+            <ul>
+                <li><strong>Desafios Semanais</strong>: No Discord Beat Saber Brasil, jogadores competem em mapas específicos, como "Ghost" (Expert+), para alcançar o maior PP.</li>
+                <li><strong>Torneios Locais</strong>: Encontros em São Paulo, Recife e Porto Alegre, onde jogadores levam seus headsets para competições presenciais em espaços de VR.</li>
+                <li><strong>BeatKhana</strong>: Evento global com participação brasileira, focado em mapas técnicos como "Overkill" de RIOT.</li>
+            </ul>
+            <p>Leaderboards como ScoreSaber e BeatLeader são usados para ranquear jogadores com base em Performance Points (PP). Brasileiros frequentemente compartilham suas pontuações no WhatsApp, celebrando conquistas como top 100 em mapas ranqueados.</p>
+            <h3>Como Participar</h3>
+            <p>Para entrar em torneios:</p>
+            <ol>
+                <li>Junte-se ao Discord Beat Saber Brasil ou Cube Community.</li>
+                <li>Registre-se em eventos via formulários compartilhados no Discord.</li>
+                <li>Pratique mapas do torneio, disponíveis no BeatSaver.</li>
+                <li>Configure o ScoreSaber ou BeatLeader para rastrear seu PP.</li>
+                <li>Grave seu gameplay para validação e possíveis melhorias, usando ferramentas como OBS ou CameraPlus.</li>
+            </ol>
+            <p>A comunidade brasileira incentiva iniciantes a participarem de eventos casuais, como os desafios semanais, antes de competições globais. Tutoriais no Discord ajudam novos jogadores a configurar leaderboards e entender regras de torneios.</p>
+        </div>
+
+        <div id="girias" class="page">
+            <h2>Gírias e Terminologia</h2>
+            <p>A comunidade de Beat Saber desenvolveu uma linguagem própria, com termos usados no Brasil e no mundo. Aqui está um glossário detalhado:</p>
+            <table>
+                <tr>
+                    <th>Termo</th>
+                    <th>Definição</th>
+                    <th>Exemplo de Uso</th>
+                </tr>
+                <tr>
+                    <td>FC</td>
+                    <td>Full Combo: Completar um mapa sem errar nenhuma nota.</td>
+                    <td>"Consegui um FC em 'Ghost' no Expert+!"</td>
+                </tr>
+                <tr>
+                    <td>PP</td>
+                    <td>Performance Points: Pontos de ranking no ScoreSaber ou BeatLeader.</td>
+                    <td>"Esse mapa me deu 50 PP!"</td>
+                </tr>
+                <tr>
+                    <td>Stream</td>
+                    <td>Sequência rápida de notas up/down, testando velocidade.</td>
+                    <td>"Esse mapa tem streams insanos!"</td>
+                </tr>
+                <tr>
+                    <td>Vibro</td>
+                    <td>Padrões de alta velocidade que exigem movimentos vibratórios.</td>
+                    <td>"Vibro maps são ótimos para treinar pulsos."</td>
+                </tr>
+                <tr>
+                    <td>Mapping</td>
+                    <td>Processo de criar mapas customizados.</td>
+                    <td>"O mapping desse funk tá perfeito!"</td>
+                </tr>
+                <tr>
+                    <td>Flow</td>
+                    <td>Padrões suaves que seguem o ritmo da música.</td>
+                    <td>"Prefiro mapas com flow do que tech."</td>
+                </tr>
+                <tr>
+                    <td>Tech</td>
+                    <td>Mapas com padrões técnicos e complexos.</td>
+                    <td>"Esse mapa tech exige M-Grip."</td>
+                </tr>
+                <tr>
+                    <td>Wrist Reset</td>
+                    <td>Repositionar os pulsos após padrões intensos.</td>
+                    <td>"Preciso treinar wrist resets para vibro."</td>
+                </tr>
+                <tr>
+                    <td>Scoop</td>
+                    <td>Padrões curvos que imitam movimentos de "colher".</td>
+                    <td>"Os scoops desse mapa são suaves."</td>
+                </tr>
+                <tr>
+                    <td>Choke</td>
+                    <td>Falhar um mapa perto do final.</td>
+                    <td>"Chokei na última nota de 'Overkill'!"</td>
+                </tr>
+            </table>
+            <p>A comunidade brasileira usa gírias como "git gud" (melhore) para incentivar jogadores a praticarem. No WhatsApp, é comum ver memes com termos como "noob" para iniciantes ou "pro" para jogadores experientes.</p>
+            <h3>Gírias Locais</h3>
+            <p>No Brasil, jogadores adaptam termos globais com um toque local:</p>
+            <ul>
+                <li><strong>"Mandar ver"</strong>: Usado para incentivar um Full Combo.</li>
+                <li><strong>"Quebrou tudo"</strong>: Quando alguém consegue uma pontuação alta.</li>
+                <li><strong>"Mapa brabo"</strong>: Refere-se a mapas extremamente difíceis.</li>
+                <li><strong>"Sambar nas notas"</strong>: Cortar blocos com estilo, como uma dança.</li>
+                <li><strong>"Tá osso"</strong>: Expressão para mapas desafiadores, como "Reality Check".</li>
+            </ul>
+            <p>Essas gírias são comuns no Discord e WhatsApp, onde jogadores compartilham vídeos e brincam sobre falhas em mapas "brabos". A comunidade também cria memes com frases como "Tô com o pulso moído" após jogar mapas vibro.</p>
+            <h3>Cultura de Memes</h3>
+            <p>A comunidade brasileira é conhecida por seus memes, compartilhados no WhatsApp e Discord. Exemplos incluem montagens de jogadores "quebrando tudo" em mapas Expert+ ou piadas sobre "chokar" na última nota. Esses memes fortalecem o senso de comunidade e tornam o aprendizado mais divertido.</p>
+        </div>
+
+        <div id="dicas" class="page">
+            <h2>Dicas e Truques</h2>
+            <p>Beat Saber é acessível para iniciantes, mas dominar o jogo requer prática. Aqui estão dicas detalhadas para jogadores brasileiros, divididas por nível de habilidade:</p>
+            <h3>Para Iniciantes</h3>
+            <ul>
+                <li><strong>Comece com Practice Mode</strong>: Ajuste a velocidade do mapa para aprender padrões. Comece com 50% da velocidade em mapas como "Escape".</li>
+                <li><strong>Use mapas fáceis</strong>: Experimente músicas como "Beat Saber" ou "LUDICROUS+" no modo Easy.</li>
+                <li><strong>Foco no ritmo</strong>: Ouça a música para antecipar os blocos. Use fones de ouvido para imersão.</li>
+                <li><strong>Evite tensão</strong>: Relaxe os braços para evitar fadiga. Faça pausas a cada 15 minutos.</li>
+                <li><strong>Configure o ambiente</strong>: Certifique-se de ter 2m x 2m livres para evitar colisões.</li>
+            </ul>
+            <h3>Para Jogadores Intermediários</h3>
+            <ul>
+                <li><strong>Domine o scoring</strong>: Corte no centro dos blocos (hilting) e use swings amplos para maximizar pontos.</li>
+                <li><strong>Experimente grips</strong>: Teste o Claw ou M-Grip para mapas Hard, como "Crab Rave".</li>
+                <li><strong>Jogue mapas customizados</strong>: Baixe playlists do BeatSaver com músicas brasileiras, como "Mas Que Nada".</li>
+                <li><strong>Participe de multiplayer</strong>: Jogue com amigos no Discord para aprender com outros. O modo multiplayer é ideal para mapas Normal e Hard.</li>
+                <li><strong>Treine combos</strong>: Foque em manter multiplicadores (4x, 8x) sem quebrar o combo.</li>
+            </ul>
+            <h3>Para Jogadores Avançados</h3>
+            <ul>
+                <li><strong>Treine mapas Expert+</strong>: Experimente mapas como "Spin Eternally" ou "Overkill" para testar reflexos.</li>
+                <li><strong>Foco em PP</strong>: Jogue mapas ranqueados no ScoreSaber para subir no ranking global.</li>
+                <li><strong>Crie mapas</strong>: Use ChroMapper para criar mapas de músicas brasileiras e compartilhar no BeatSaver.</li>
+                <li><strong>Evite lesões</strong>: Faça pausas a cada 30 minutos e alongamentos para proteger pulsos e ombros.</li>
+                <li><strong>Use mods avançados</strong>: Instale Chroma e Noodle Extensions para mapas com efeitos visuais.</li>
+            </ul>
+            <h3>Dicas de Fitness</h3>
+            <p>Beat Saber é um excelente exercício. Estudos mostram que jogadores podem queimar 400-600 calorias por hora em mapas intensos. No Brasil, jogadores usam o jogo como parte de rotinas de fitness, combinando mapas rápidos com pausas para hidratação. A comunidade recomenda:</p>
+            <ul>
+                <li>Usar mapas com BPM alto (200+) para cardio, como "Cycle Hit".</li>
+                <li>Configurar o ambiente de jogo para evitar colisões, especialmente em apartamentos pequenos.</li>
+                <li>Combinar com aquecimento antes de jogar, como alongamentos de pulso e ombro.</li>
+                <li>Usar playlists de treino, como "Fitness Saber", disponíveis no BeatSaver.</li>
+            </ul>
+            <h3>Dicas da Comunidade Brasileira</h3>
+            <p>No Discord e WhatsApp, jogadores compartilham estratégias específicas:</p>
+            <ul>
+                <li><strong>Streams ao vivo</strong>: Assista streamers brasileiros no Twitch para aprender técnicas.</li>
+                <li><strong>Desafios locais</strong>: Participe de desafios como Ranked, onde o objetivo é jogar mapas de níveis altos e baixos.</li>
+            </ul>
+            <p>Junte-se ao Discord Beat Saber Brasil para mais dicas personalizadas e playlists de treino! A comunidade também recomenda assistir vídeos de jogadores como "FitBeatBR" no YouTube para inspiração.</p>
+        </div>
+
+        <div id="plataformas" class="page">
+            <h2>Plataformas e Compatibilidade</h2>
+            <p>Beat Saber está disponível em várias plataformas, cada uma com vantagens e limitações. Aqui está um guia completo para jogadores brasileiros:</p>
+            <h3>Plataformas Suportadas</h3>
+            <ul>
+                <li><strong>PC (Steam VR, Oculus Rift)</strong>:
+                    <ul>
+                        <li><strong>Vantagens</strong>: Suporte a mods completos; gráficos de alta qualidade; grande comunidade de modding.</li>
+                        <li><strong>Desvantagens</strong>: Requer PC potente e headset VR, o que pode ser caro.</li>
+                        <li><strong>Requisitos</strong>: GPU como NVIDIA GTX 1060, 8GB RAM, Windows 10.</li>
+                        <li><strong>Popularidade no Brasil</strong>: Usado por jogadores hardcore que investem em PCs gamers.</li>
+                    </ul>
+                </li>
+                <li><strong>Meta Quest (1, 2, 3)</strong>:
+                    <ul>
+                        <li><strong>Vantagens</strong>: Standalone, sem necessidade de PC; portátil; modding via MBF.</li>
+                        <li><strong>Desvantagens</strong>: Menos opções de mods que no PC; gráficos simplificados.</li>
+                        <li><strong>Popularidade no Brasil</strong>: Plataforma mais popular devido ao preço acessível (cerca de R$ 2.500) e facilidade de uso.</li>
+                    </ul>
+                </li>
+                <li><strong>PlayStation VR e PS VR2</strong>:
+                    <ul>
+                        <li><strong>Vantagens</strong>: Experiência otimizada para console; suporte a DLCs oficiais.</li>
+                        <li><strong>Desvantagens</strong>: Sem standalone; suporte ao modding apenas com pcvr e adaptador.</li>
+                        <li><strong>Requisitos</strong>: PS4 ou PS5 com headset PS VR2.</li>
+                        <li><strong>Popularidade no Brasil</strong>: Menos comum devido ao custo do PS VR2, mas usado por fãs de console.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3>Configuração Recomendada</h3>
+            <p>Para uma experiência ideal:</p>
+            <ul>
+                <li><strong>Headset VR</strong>: Meta Quest 2/3 ou Valve Index para tracking preciso. O Quest 3 é recomendado por sua resolução aprimorada.</li>
+                <li><strong>Espaço de Jogo</strong>: Mínimo de 2m x 2m para evitar colisões. Use tapetes para marcar a área.</li>
+                <li><strong>Internet</strong>: Conexão estável (50 Mbps ou mais) para multiplayer e downloads de mods.</li>
+                <li><strong>Acessórios</strong>: Pulseiras de pulso e suportes 3D para controles podem melhorar o conforto.</li>
+            </ul>
+            <h3>Comunidade Brasileira e Plataformas</h3>
+            <p>No Brasil, o Meta Quest é a plataforma mais popular devido ao preço acessível e facilidade de uso. Jogadores compartilham tutoriais no WhatsApp para configurar BMBF no Quest, permitindo mapas customizados. A comunidade também alerta sobre atualizações automáticas que podem quebrar mods, recomendando desativá-las no aplicativo Oculus.</p>
+            <p>Para jogadores de PS VR2, a comunidade recomenda comprar DLCs oficiais, como o pacote de Imagine Dragons, enquanto jogadores de PC preferem mapas customizados do BeatSaver. No Discord, há canais dedicados para cada plataforma, onde jogadores trocam dicas sobre configuração e desempenho.</p>
+            <h3>Problemas Comuns e Soluções</h3>
+            <p>A comunidade brasileira identificou problemas frequentes:</p>
+            <ul>
+                <li><strong>Tracking ruim</strong>: Ajuste a iluminação do ambiente (evite luz solar direta) e limpe os sensores do headset.</li>
+                <li><strong>Lag no multiplayer</strong>: Use conexão cabeada ou Wi-Fi 5 GHz para reduzir latência.</li>
+                <li><strong>Quebra de mods</strong>: Sempre verifique a versão do jogo antes de atualizar, pois atualizações podem desativar mods como BMBF.</li>
+                <li><strong>Desgaste de controles</strong>: Use capas protetoras para evitar danos durante mapas intensos.</li>
+            </ul>
+            <p>Para mais informações, visite o <a href="https://beatsaber.com">site oficial</a> ou junte-se à comunidade brasileira no Discord e WhatsApp!</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Beat Saber Brasil Wiki. Todos os direitos reservados.</p>
+        <p>Junte-se à comunidade: <a href="https://discord.gg/HE5WERy6Ku">Discord</a> | <a href="https://chat.whatsapp.com/H4W0lZPXlsQ1oZDlDYAo0Z">WhatsApp</a></p>
+    </footer>
+
+    <div id="channel-popup" class="popup">
+        <div class="popup-content">
+            <span class="popup-close">&times;</span>
+            <h3>Conheça o Canal do Criador!</h3>
+            <img src="https://yt3.googleusercontent.com/pWrt5dARAIDwZsIh5omd6dY93fgqL1csM--TIWRzV20oBpE8ZnWWLHrvDXouXsmwf7cBP4jZ=s160-c-k-c0x00ffffff-no-rj" alt="Foto do canal Mafiizz" class="channel-image">
+            <p>Mafiizz</p>
+            <a href="https://www.youtube.com/@mafiizzz" target="_blank" class="channel-button">
+                <img src="https://thvnext.bing.com/th/id/ODF.MrzzDTMlZsq_k5DWWmv7Hw?w=32&h=32&qlt=90&pcl=fffffc&o=6&cb=12&pid=1.2" alt="Ícone do YouTube" class="youtube-icon">
+                Visitar Canal no YouTube
+            </a>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        window.addEventListener('load', () => {
+            const popup = document.getElementById('channel-popup');
+            if (popup) {
+                popup.classList.add('active');
+            }
+        });
+
+        const closeButton = document.querySelector('.popup-close');
+        if (closeButton) {
+            closeButton.addEventListener('click', () => {
+                const popup = document.getElementById('channel-popup');
+                if (popup) {
+                    popup.classList.remove('active');
+                }
+            });
+        }
+
+        const popup = document.getElementById('channel-popup');
+        if (popup) {
+            popup.addEventListener('click', (e) => {
+                if (e.target === popup) {
+                    popup.classList.remove('active');
+                }
+            });
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById(targetId).classList.add('active');
+                document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+                link.classList.add('active');
+                if (window.matchMedia("(max-width: 768px) and (pointer: coarse)").matches) {
+                    document.getElementById('nav-menu').classList.remove('active');
+                    document.querySelector('.hamburger').textContent = '☰';
+                }
+            });
+        });
+
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                if (window.matchMedia("(max-width: 768px) and (pointer: coarse)").matches) {
+                    navMenu.classList.toggle('active');
+                    hamburger.textContent = navMenu.classList.contains('active') ? '✖' : '☰';
+                }
+            });
+        }
+
+        let player;
+        const backgroundVideos = [
+            '6n3akFa8R5E',
+            'GgDwbfmo9Lo',
+            '5lc1YLAADkc',
+            '0Un-rXa6yJc'
+        ];
+        let currentVideoIndex = 0;
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('background-video-player', {
+                height: '100%',
+                width: '100%',
+                playerVars: {
+                    'autoplay': 1,
+                    'mute': 1,
+                    'controls': 0,
+                    'modestbranding': 1,
+                    'rel': 0,
+                    'showinfo': 0,
+                    'iv_load_policy': 3,
+                    'loop': 1,
+                    'playsinline': 1,
+                    'disablekb': 1,
+                    'fs': 0,
+                    'cc_load_policy': 0
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onError': onPlayerError,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            event.target.loadVideoById({
+                videoId: backgroundVideos[currentVideoIndex],
+                suggestedQuality: window.innerWidth < 768 ? 'small' : 'highres'
+            });
+            event.target.playVideo();
+        }
+
+        function onPlayerError(event) {
+            console.error('Erro ao carregar vídeo de fundo:', event.data);
+            loadNextBackgroundVideo();
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                loadNextBackgroundVideo();
+            }
+        }
+
+        function loadNextBackgroundVideo() {
+            currentVideoIndex = (currentVideoIndex + 1) % backgroundVideos.length;
+            try {
+                player.loadVideoById({
+                    videoId: backgroundVideos[currentVideoIndex],
+                    suggestedQuality: window.innerWidth < 768 ? 'small' : 'highres'
+                });
+            } catch (e) {
+                console.error('Erro ao carregar próximo vídeo:', e);
+                loadNextBackgroundVideo();
+            }
+        }
+
+        window.addEventListener('load', () => {
+            if (typeof YT === 'undefined' || !YT.loaded) {
+                const tag = document.createElement('script');
+                tag.src = "https://www.youtube.com/iframe_api";
+                const firstScriptTag = document.getElementsByTagName('script')[0];
+                firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+            }
+        });
+    </script>
+</body>
+</html>
